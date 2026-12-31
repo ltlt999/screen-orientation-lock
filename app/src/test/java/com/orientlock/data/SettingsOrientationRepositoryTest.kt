@@ -94,9 +94,6 @@ class SettingsOrientationRepositoryTest {
 
         assertNull("不稳定的探测结果不得落盘", repo2.snapshot().naturalOrientation)
         assertEquals("模式本身仍应落盘", OrientationMode.LANDSCAPE, repo2.snapshot().mode)
-        // 不落盘不等于不生效：本次仍按第二次采到的 LANDSCAPE 继续，
-        // 天然横屏设备上 LANDSCAPE 模式 = 角度 0。
-        // 少了这条，把这里的返回值改成静默回落 PORTRAIT 也不会被发现。
         assertEquals(listOf("auto:off", "angle:0"), access.writes)
     }
 
@@ -106,7 +103,7 @@ class SettingsOrientationRepositoryTest {
         repo.setMode(OrientationMode.PORTRAIT)
         repo.setGuardEnabled(false)
         access.writes.clear()
-        access.rotation = DisplayRotation.QUARTER // 系统已经偏离目标
+        access.rotation = DisplayRotation.QUARTER
 
         assertFalse("守护关闭时不得重写系统", repo.guardTick())
         assertTrue(access.writes.isEmpty())
@@ -130,7 +127,6 @@ class SettingsOrientationRepositoryTest {
         val (repo, access, _) = fixture()
         repo.setMode(OrientationMode.PORTRAIT)
         access.writes.clear()
-        // 模拟方向被别的途径改掉
         access.rotation = DisplayRotation.QUARTER
 
         assertTrue(repo.guardTick())

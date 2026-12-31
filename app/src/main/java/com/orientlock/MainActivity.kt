@@ -24,8 +24,6 @@ class MainActivity : AppCompatActivity() {
             OrientLockTheme {
                 AppRoot()
 
-                // Android 13 起通知要运行时权限。没授予只是通知栏入口不可用，
-                // 不影响锁定功能本身，所以这里不解释、不重试。
                 LaunchedEffect(Unit) {
                     if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
                         requestNotificationPermission.launch(

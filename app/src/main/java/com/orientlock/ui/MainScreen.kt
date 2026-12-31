@@ -51,7 +51,6 @@ private val MODE_GRID = listOf(
     OrientationMode.AUTO,
 )
 
-/** 一次性提示停留时长 */
 private const val HINT_DURATION_MS = 4_000L
 
 @Composable
@@ -65,7 +64,6 @@ fun MainScreen(
     val context = LocalContext.current
     val lifecycleOwner = LocalLifecycleOwner.current
 
-    // 从系统权限页返回时复检授权状态
     DisposableEffect(lifecycleOwner) {
         val observer = LifecycleEventObserver { _, event ->
             if (event == Lifecycle.Event.ON_RESUME) viewModel.refreshPermissions()
@@ -107,9 +105,6 @@ fun MainScreen(
 
         Spacer(Modifier.height(20.dp))
 
-        // 两条权限通路，提示按「缺哪条」分情况：
-        // 一条都没有 = 完全锁不了；只有写设置 = 能锁跟随系统的应用，但锁不住自己
-        // 声明方向的（车机桌面那类），所以推荐补上悬浮窗。
         val needsOverlay = !state.canDrawOverlays
         PermissionBanner(
             visible = state.isLoaded && needsOverlay,
@@ -135,8 +130,6 @@ fun MainScreen(
 
         Spacer(Modifier.height(16.dp))
 
-        // 首帧还没拿到真实设置时先不显示状态。MainUiState() 的默认 mode 是 AUTO，
-        // 直接渲染会把「未锁定」当成结果闪一帧；重启后 DataStore 里可能是竖屏。
         if (state.isLoaded) {
             StatusPill(current = currentMode)
         }
@@ -158,8 +151,6 @@ fun MainScreen(
 
         Spacer(Modifier.height(24.dp))
 
-        // 一次性提示。放在方向卡片正上方——用户是点了卡片才触发的，
-        // 提示出现在这里才在视野内；放页面顶部在横屏或滚动后会被滑出屏幕。
         if (hint != null) {
             LaunchedEffect(hint) {
                 delay(HINT_DURATION_MS)
@@ -178,7 +169,6 @@ fun MainScreen(
             Spacer(Modifier.height(12.dp))
         }
 
-        // 方向网格：2 列 3 行
         Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
             MODE_GRID.chunked(2).forEach { pair ->
                 Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {

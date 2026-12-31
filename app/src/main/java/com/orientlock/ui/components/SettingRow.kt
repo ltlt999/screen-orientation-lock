@@ -30,7 +30,6 @@ import com.orientlock.ui.theme.LockedGreen
 import com.orientlock.ui.theme.TextSecondary
 import com.orientlock.ui.theme.TextTertiary
 
-/** 设置页的一行开关：左图标 + 标题 + 说明，右 Switch */
 @Composable
 fun SettingRow(
     @DrawableRes iconRes: Int,
@@ -91,7 +90,6 @@ fun SettingRow(
     }
 }
 
-/** 包裹多行开关的玻璃卡片容器 */
 @Composable
 fun SettingsCard(
     modifier: Modifier = Modifier,

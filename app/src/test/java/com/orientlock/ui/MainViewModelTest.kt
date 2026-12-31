@@ -45,10 +45,6 @@ class MainViewModelTest {
 
     private fun createViewModel() = MainViewModel(repository, permissions, services)
 
-    /**
-     * uiState 是 WhileSubscribed 的共享流：没有订阅方时 value 永远停在 initialValue。
-     * 每条读 uiState 的测试都必须先订阅，否则读到的是占位值，断言会假绿或假红。
-     */
     private fun TestScope.subscribeTo(vm: MainViewModel) {
         backgroundScope.launch(dispatcher) { vm.uiState.collect { } }
         runCurrent()
@@ -59,7 +55,6 @@ class MainViewModelTest {
         val vm = createViewModel()
         subscribeTo(vm)
 
-        // isLoaded 是关键：没有它，这条断言只靠 MainUiState() 的占位默认值也能绿
         assertTrue(vm.uiState.value.isLoaded)
         assertEquals(OrientationMode.AUTO, vm.uiState.value.settings.mode)
     }
@@ -119,7 +114,6 @@ class MainViewModelTest {
 
         assertTrue(repository.modeHistory.isEmpty())
         assertEquals(0, services.startCalls)
-        // canWriteSettings=false 同时也是 MainUiState() 的默认值，靠 isLoaded 排除假绿
         assertTrue(vm.uiState.value.isLoaded)
         assertFalse(vm.uiState.value.canLock)
     }
@@ -140,8 +134,6 @@ class MainViewModelTest {
 
     @Test
     fun `只授予悬浮窗权限时也能锁定`() = runTest {
-        // 悬浮窗是能力更强的通路：它能压过应用自己声明的方向，
-        // 所以只有它时锁定依然有效，不该被权限门挡住。
         permissions.writeSettings = false
         permissions.drawOverlays = true
         val vm = createViewModel()
@@ -170,9 +162,6 @@ class MainViewModelTest {
 
     @Test
     fun `写系统设置抛异常时不崩且仍然启动服务`() = runTest {
-        // 真实设备上没授予 WRITE_SETTINGS 时 Settings.System.putInt 抛 SecurityException。
-        // 主通路是悬浮窗，它不依赖那个权限——所以异常绝不能把应用打崩，
-        // 服务也必须照常启动，否则悬浮窗无从接管。实测时这个异常真的让应用闪退了。
         val vm = createViewModel()
         subscribeTo(vm)
         repository.throwOnSetMode = true
@@ -192,7 +181,6 @@ class MainViewModelTest {
 
         val settings = repository.awaitSettings { it.mode == OrientationMode.LANDSCAPE }
         assertEquals(OrientationMode.LANDSCAPE, settings.mode)
-        // 原名只断言了 fake，这里补上对 uiState 的断言，让用例名副实归
         assertEquals(OrientationMode.LANDSCAPE, vm.uiState.value.settings.mode)
     }
 

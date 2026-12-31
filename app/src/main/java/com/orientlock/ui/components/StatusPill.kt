@@ -22,7 +22,6 @@ import com.orientlock.domain.OrientationMode
 import com.orientlock.ui.theme.LockedGreen
 import com.orientlock.ui.theme.TextTertiary
 
-/** 顶部状态药丸：锁定时绿色，未锁定时灰蓝 */
 @Composable
 fun StatusPill(current: OrientationMode, modifier: Modifier = Modifier) {
     val locked = current != OrientationMode.AUTO

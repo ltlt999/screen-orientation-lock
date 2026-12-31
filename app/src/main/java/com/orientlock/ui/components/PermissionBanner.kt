@@ -31,16 +31,6 @@ import com.orientlock.R
 import com.orientlock.ui.theme.TextSecondary
 import com.orientlock.ui.theme.WarningAmber
 
-/**
- * 琥珀色权限引导卡。
- *
- * 文案与按钮由调用方给定：本应用有两条权限通路（悬浮窗、修改系统设置），
- * 组合出的提示有好几种，把判断放在这里会让这个纯展示组件长出一堆分支。
- * 授权后由 `visible = false` 收起。
- *
- * @param primaryLabel 主按钮文案；主按钮是「更推荐的那条路」
- * @param secondaryLabel 次要按钮，用于另一条权限通路；不需要就传 null
- */
 @Composable
 fun PermissionBanner(
     visible: Boolean,

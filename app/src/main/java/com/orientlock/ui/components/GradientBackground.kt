@@ -13,7 +13,6 @@ import com.orientlock.ui.theme.BgBottom
 import com.orientlock.ui.theme.BgTop
 import com.orientlock.ui.theme.GlowPurple
 
-/** 深色竖向渐变 + 顶部蓝紫径向光晕 */
 @Composable
 fun GradientBackground(
     modifier: Modifier = Modifier,

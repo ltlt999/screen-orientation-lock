@@ -13,19 +13,6 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.launch
 
-/**
- * 开机与应用更新后拉起服务。
- *
- * 覆盖三类广播：
- * - BOOT_COMPLETED：标准开机
- * - QUICKBOOT_POWERON：小米 / 一加等 ROM 的快速启动广播
- * - MY_PACKAGE_REPLACED：应用被更新后保持常驻
- *
- * 刻意不处理 LOCKED_BOOT_COMPLETED，也不用 directBootAware ——
- * 那会在用户解锁前运行，此时 DataStore 所在凭据加密存储不可读，会直接崩。
- *
- * 用 goAsync() 把工作移出主线程，避免 broadcast 的 10 秒 ANR 时限被打满。
- */
 class BootReceiver : BroadcastReceiver() {
 
     override fun onReceive(context: Context, intent: Intent) {

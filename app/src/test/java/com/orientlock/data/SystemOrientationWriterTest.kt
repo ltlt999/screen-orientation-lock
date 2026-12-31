@@ -17,7 +17,6 @@ import org.junit.Test
 
 class SystemOrientationWriterTest {
 
-    /** 测试里不真的等待 300ms，settle 传空实现 */
     private fun writerOf(
         access: FakeOrientationAccess = FakeOrientationAccess(),
     ): Pair<SystemOrientationWriter, FakeOrientationAccess> =
@@ -174,8 +173,6 @@ class SystemOrientationWriterTest {
         access.reportNatural(NaturalOrientation.PORTRAIT)
         val again = writer.naturalOrientation().orientation
 
-        // 关键：第二次调用必须真的重新采样（样本数 +2），
-        // 而不是返回上一次缓存的结果。若缓存守卫被删掉，这里会是 +0。
         assertEquals("未缓存所以重新采样", NaturalOrientation.PORTRAIT, again)
         assertEquals(2, access.sampleCalls - samplesBefore)
     }
@@ -202,13 +199,12 @@ class SystemOrientationWriterTest {
         val gate = CompletableDeferred<Unit>()
         val access = FakeOrientationAccess()
         access.reportNatural(NaturalOrientation.LANDSCAPE)
-        // settle 变成一道闸门：让第一个探测停在两次采样之间
         val writer = SystemOrientationWriter(access) { gate.await() }
 
         val first = async { writer.naturalOrientation() }
-        runCurrent()   // 第一个探测采了一次、卡在 settle
+        runCurrent()
         val second = async { writer.naturalOrientation() }
-        runCurrent()   // 第二个探测必须等锁，不能自己开跑
+        runCurrent()
         gate.complete(Unit)
         advanceUntilIdle()
 

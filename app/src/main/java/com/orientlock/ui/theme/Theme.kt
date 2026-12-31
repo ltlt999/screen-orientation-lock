@@ -21,11 +21,6 @@ private val OrientLockColorScheme = darkColorScheme(
     onError = TextPrimary,
 )
 
-/**
- * 强制深色，不读 isSystemInDarkTheme()。
- *
- * 理由：整体设计为深色质感，浅色下渐变、光晕、玻璃卡这些视觉重点会全部失效。
- */
 @Composable
 fun OrientLockTheme(content: @Composable () -> Unit) {
     MaterialTheme(

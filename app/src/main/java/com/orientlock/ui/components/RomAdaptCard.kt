@@ -29,11 +29,6 @@ import com.orientlock.ui.theme.GlassFill
 import com.orientlock.ui.theme.TextSecondary
 import com.orientlock.ui.theme.TextTertiary
 
-/**
- * 国产 ROM 适配引导。
- *
- * 小米 / 华为 / OPPO / vivo 会杀掉后台服务，需要在各自的自启动管理里放行。
- */
 @Composable
 fun RomAdaptCard(
     onOpenSettings: () -> Unit,

@@ -6,13 +6,6 @@ plugins {
     alias(libs.plugins.composeCompiler)
 }
 
-/**
- * 正式签名配置从仓库外的 keystore.properties 读取。
- *
- * 该文件不入库，所以别人 clone 下来不会自动拿到你的签名密钥。
- * 没有这个文件时 [releaseSigningConfig] 为 null，release 包会退化成未签名，
- * 而不是让构建失败——开源项目应当「clone 即可构建」。
- */
 val releaseSigningConfig: Pair<File, Properties>? = run {
     val propsFile = rootProject.file("keystore.properties")
     if (!propsFile.exists()) return@run null
@@ -40,11 +33,6 @@ android {
                 keyAlias = props.getProperty("keyAlias")
                 keyPassword = props.getProperty("keyPassword")
             }
-            // 显式打开全部签名方案，不能依赖 AGP 的默认值。
-            //
-            // AGP 默认只在 minSdk >= 24 时签 v2、不签 v1，这在小新 Pad Plus 2023 上
-            // 直接装不上（提示「软件包似乎无效」）——某些国产 ROM 的安装器仍会走
-            // v1 校验路径。三个方案全开、让系统自己挑能认的那个，多几 KB 体积换兼容。
             enableV1Signing = true
             enableV2Signing = true
             enableV3Signing = true
@@ -53,7 +41,6 @@ android {
 
     buildTypes {
         release {
-            // 只有拿到密钥时才套用；没有就保持未签名，构建不失败
             if (releaseSigningConfig != null) {
                 signingConfig = signingConfigs.getByName("release")
             }

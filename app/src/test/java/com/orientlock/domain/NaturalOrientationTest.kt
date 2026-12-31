@@ -23,13 +23,11 @@ class NaturalOrientationTest {
 
     @Test
     fun `旋转为 1 时宽高互换竖屏设备横持仍判为竖屏`() {
-        // 手机被横持：逻辑宽高报成 2400x1080，但天然朝向仍是竖屏
         assertEquals(NaturalOrientation.PORTRAIT, naturalOrientationFrom(2400, 1080, 1))
     }
 
     @Test
     fun `旋转为 1 时宽高互换横屏设备竖持仍判为横屏`() {
-        // 平板被竖持：逻辑宽高报成 1080x2400，但天然朝向仍是横屏
         assertEquals(NaturalOrientation.LANDSCAPE, naturalOrientationFrom(1080, 2400, 1))
     }
 

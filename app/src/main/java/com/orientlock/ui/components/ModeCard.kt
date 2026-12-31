@@ -33,7 +33,6 @@ import com.orientlock.ui.theme.GlassFill
 import com.orientlock.ui.theme.TextSecondary
 import com.orientlock.ui.theme.modeGradient
 
-/** 方向选择卡片；选中态用渐变描边 + 轻微放大 */
 @Composable
 fun ModeCard(
     mode: OrientationMode,
