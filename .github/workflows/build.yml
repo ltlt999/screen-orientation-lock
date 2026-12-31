@@ -25,10 +25,6 @@ jobs:
       - name: 配置 Gradle
         uses: gradle/actions/setup-gradle@v6
 
-      # gradle.properties 里写死了原开发机的 Windows JDK 路径
-      # （C:/Program Files/Android/Android Studio/jbr）。那是为了让本机绕开
-      # Java 26 与 AGP 不兼容的问题，在 Linux CI 上这个路径不存在，必须删掉。
-      # 删掉后 Gradle 会用上面 setup-java 装好的 JDK 21。
       - name: 移除本机专属的 JDK 路径
         run: sed -i '/^org\.gradle\.java\.home/d' gradle.properties
 
